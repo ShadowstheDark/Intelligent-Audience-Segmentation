@@ -53,7 +53,7 @@ The model file and the database are created when you run the steps below. They a
 
 ## Run locally
 
-You need PostgreSQL, Python 3.13, and a virtual environment.
+You need PostgreSQL and Python 3.12 or newer.
 
 ```powershell
 python -m venv .venv
@@ -103,7 +103,16 @@ Pages:
 
 ## Docker
 
-Not set up yet. The plan is one `docker compose up` that starts Postgres, creates the tables, generates the synthetic customers, trains the model, and starts the API and the demo app. That is left for a later pass. Until then, use the local steps above.
+Docker starts Postgres, creates the tables, generates the synthetic customers, trains the model, and serves the API and the demo app. The image reads those settings from the environment. It does not copy `.env` into the image.
+
+```powershell
+copy .env.example .env
+docker compose up --build
+```
+
+On macOS or Linux, use `cp .env.example .env` instead of `copy`.
+
+The first start takes a few minutes. Later starts keep the database and skip training when the data has not changed. The API is at http://127.0.0.1:8000 and the app is at http://127.0.0.1:8501. Inside the app container, `SEGMENTS_API_URL` is `http://api:8000` and the database host is `postgres`, even if `.env` still says `localhost` for a local run.
 
 ## Tests
 
