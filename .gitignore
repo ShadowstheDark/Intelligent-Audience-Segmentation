@@ -1,0 +1,28 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Tooling
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# Streamlit secrets. The theme in .streamlit/config.toml is not a secret.
+.streamlit/secrets.toml
+
+# Generated artifacts (reproducible from src.train)
+models/
+*.joblib
+
+# Raw data exports (source of truth is app_data.customer_features)
+customer_features.csv

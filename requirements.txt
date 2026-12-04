@@ -1,0 +1,15 @@
+pandas==3.1.1
+numpy==2.5.5
+scikit-learn==1.9.1
+joblib==1.6.0
+psycopg2-binary==2.9.13
+SQLAlchemy==2.1.9
+python-dotenv==1.2.4
+fastapi==0.165.0
+uvicorn==0.54.0
+redis==8.2.0
+pytest==9.2.0
+httpx==0.28.1
+streamlit==1.67.0
+altair==6.3.0
+requests==2.34.2
